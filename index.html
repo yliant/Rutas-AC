@@ -34,18 +34,21 @@
 <h1>🚐 RUTAS AC</h1>
 <p class="sub">Una salida por semana desde Camarles · Marca con la tilde los lugares visitados</p>
 <main id="lista"></main>
-<footer>App creada por Yliant Boulanne Varassona · v5</footer>
+<footer>App creada por Yliant Boulanne Varassona · v6</footer>
 <script>
 var LUGARES=[
  {id:"miravet",nombre:"Miravet",distancia:"50 km",pernocta:"Área de autocaravanas de Miravet",direccion:"Camí de les Illetes 32",gps:"41.0397, 0.6028",precio:"Gratis",servicios:"Sin servicios, solo contenedores. 20 plazas, admite hasta 10 m.",notas:"Castillo templario a 10 min a pie. Ojo: hay carteles de zona inundable, míralo al llegar."},
  {id:"cornudella",nombre:"Cornudella de Montsant (Siurana)",distancia:"85 km",pernocta:"Área Montsant",direccion:"Carrer del Comte de Rius 51",gps:"41.2613, 0.9059",precio:"11 € / 24 h",servicios:"Agua potable, vaciado de grises y WC químico. 50 plazas amplias.",notas:"Para llegar, rodea por el pantano de Siurana, no por dentro del pueblo."},
  {id:"montblanc",nombre:"Montblanc y Poblet",distancia:"95 km",pernocta:"Autocaravanas Montblanc",direccion:"Carrer de Nàpols 1",gps:"41.36736, 1.16546",precio:"10 € / día",servicios:"Pernocta, cambio de aguas y electricidad incluidos. 15 plazas, junto al casco antiguo.",notas:"Casco medieval amurallado y monasterio de Poblet a 10 km."},
  {id:"arnes",nombre:"Arnes (Els Ports)",distancia:"55 km",pernocta:"Camping Els Ports",direccion:"Arnes",gps:"40.91873, 0.26749",precio:"Unos 22 € / noche",servicios:"Camping de acceso fácil, apto para 8 m.",notas:"Sustituye a Horta de Sant Joan, cuya área tiene la entrada muy empinada."},
+, {id:"altafulla",nombre:"Altafulla y Tarragona",distancia:"85 km",pernocta:"Área de pernocta de Altafulla",direccion:"Altafulla",gps:"41.1428, 1.3655",precio:"Por confirmar",servicios:"Agua potable, vaciado de grises y negras, electricidad. Acceso directo a la playa.",notas:"Tarragona no tiene área propia; desde Altafulla se llega en 10 min."},
+ {id:"monistrol",nombre:"Montserrat (Monistrol)",distancia:"150 km",pernocta:"Área de autocaravanas de Monistrol de Montserrat",direccion:"Carrer de Manresa 69",gps:"41.6125, 1.8436",precio:"Gratis",servicios:"Agua potable y vaciado. 8-10 plazas, estancia máxima 48 h.",notas:"La estación del cremallera a Montserrat está a 1 km."}
 ];
+function borrados(){try{return JSON.parse(localStorage.getItem("rutas-ac-borrados")||"[]")}catch(e){return[]}}
 function marcados(){try{return JSON.parse(localStorage.getItem("rutas-ac-visitados")||"null")||{}}catch(e){return{}}}
 function pintar(){
  var m=marcados();
- document.getElementById("lista").innerHTML=LUGARES.map(function(l){
+ document.getElementById("lista").innerHTML=LUGARES.filter(function(l){return borrados().indexOf(l.id)<0}).map(function(l){
   var on=m[l.id]?" checked":"";
   return '<div class="place'+(m[l.id]?" done":"")+'" data-id="'+l.id+'">'+
    '<button type="button" class="head"><input type="checkbox" data-id="'+l.id+'"'+on+' /><span class="name">'+l.nombre+'</span><span class="dist">'+l.distancia+'</span><span class="chev">▾</span></button>'+
@@ -59,7 +62,7 @@ function pintar(){
    '<p><b>Notas:</b> '+l.notas+'</p>'+
    '<a class="gps" href="magicearth://?show_on_map&lat='+l.gps.split(",")[0].trim()+'&lon='+l.gps.split(",")[1].trim()+'&name='+encodeURIComponent(l.pernocta)+'">Abrir en Magic Earth</a>'+
    '<button type="button" class="gps" data-gps="'+l.gps+'">Copiar GPS</button>'+
-   '</div></div>';
+   (m[l.id]?'<p><button type="button" class="del" data-id="'+l.id+'" style="background:none;border:1px solid #ff6b6b;color:#ff6b6b;border-radius:10px;padding:12px 18px;font-size:17px;font-weight:800">Borrar</button></p>':'')+'</div></div>';
  }).join("");
  document.querySelectorAll(".place .head").forEach(function(h){
   h.addEventListener("click",function(ev){
@@ -72,6 +75,14 @@ function pintar(){
   c.addEventListener("change",function(){
    var mm=marcados(); mm[c.dataset.id]=c.checked;
    localStorage.setItem("rutas-ac-visitados",JSON.stringify(mm)); pintar();
+  });
+ });
+ document.querySelectorAll("button.del").forEach(function(b){
+  b.addEventListener("click",function(){
+   if(confirm("¿Estás seguro?")){
+    var bb=borrados(); bb.push(b.dataset.id);
+    localStorage.setItem("rutas-ac-borrados",JSON.stringify(bb)); pintar();
+   }
   });
  });
  document.querySelectorAll("button.gps").forEach(function(b){
