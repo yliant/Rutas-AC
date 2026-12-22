@@ -26,7 +26,7 @@
   .body p{margin:8px 0;font-size:17px;line-height:1.45}
   .body b{color:var(--acc)}
   .done .name{color:var(--ok);text-decoration:line-through}
-  .gps{display:inline-block;margin-top:6px;background:var(--acc);color:#231600;border-radius:10px;padding:12px 18px;font-size:17px;font-weight:800;text-decoration:none}
+  .gps{display:inline-block;margin:6px 8px 0 0;background:var(--acc);color:#231600;border:0;border-radius:10px;padding:12px 18px;font-size:17px;font-weight:800;text-decoration:none}
   footer{color:var(--dim);margin-top:26px;font-size:14px}
 </style>
 </head>
@@ -34,7 +34,7 @@
 <h1>🚐 RUTAS AC</h1>
 <p class="sub">Una salida por semana desde Camarles · Marca con la tilde los lugares visitados</p>
 <main id="lista"></main>
-<footer>App creada por Yliant Boulanne Varassona · v4</footer>
+<footer>App creada por Yliant Boulanne Varassona · v5</footer>
 <script>
 var LUGARES=[
  {id:"miravet",nombre:"Miravet",distancia:"50 km",pernocta:"Área de autocaravanas de Miravet",direccion:"Camí de les Illetes 32",gps:"41.0397, 0.6028",precio:"Gratis",servicios:"Sin servicios, solo contenedores. 20 plazas, admite hasta 10 m.",notas:"Castillo templario a 10 min a pie. Ojo: hay carteles de zona inundable, míralo al llegar."},
@@ -57,6 +57,7 @@ function pintar(){
    '<p><b>Distancia desde Camarles:</b> '+l.distancia+'</p>'+
    '<p><b>Servicios:</b> '+l.servicios+'</p>'+
    '<p><b>Notas:</b> '+l.notas+'</p>'+
+   '<a class="gps" href="magicearth://?show_on_map&lat='+l.gps.split(",")[0].trim()+'&lon='+l.gps.split(",")[1].trim()+'&name='+encodeURIComponent(l.pernocta)+'">Abrir en Magic Earth</a>'+
    '<button type="button" class="gps" data-gps="'+l.gps+'">Copiar GPS</button>'+
    '</div></div>';
  }).join("");
