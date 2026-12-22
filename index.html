@@ -34,7 +34,7 @@
 <h1>🚐 RUTAS AC</h1>
 <p class="sub">Una salida por semana desde Camarles · Marca con la tilde los lugares visitados</p>
 <main id="lista"></main>
-<footer>App creada por Yliant Boulanne Varassona · v8</footer>
+<footer>App creada por Yliant Boulanne Varassona · v9</footer>
 <script>
 var LUGARES=[
  {id:"miravet",nombre:"Miravet",distancia:"50 km",pernocta:"Área de autocaravanas de Miravet",direccion:"Camí de les Illetes 32",gps:"41.0397, 0.6028",precio:"Gratis",servicios:"Sin servicios, solo contenedores. 20 plazas, admite hasta 10 m.",notas:"Castillo templario a 10 min a pie. Ojo: hay carteles de zona inundable, míralo al llegar."},
@@ -57,7 +57,7 @@ function pintar(){
    '<p><b>Dirección:</b> '+l.direccion+'</p>'+
    '<p><b>Punto GPS:</b> '+l.gps+'</p>'+
    '<p><b>Precio:</b> '+l.precio+'</p>'+
-   (l.telefono?'<p><b>Teléfono:</b> <a href="tel:+34'+l.telefono.replace(/ /g,'')+'" style="color:var(--acc);font-weight:800">'+l.telefono+'</a></p>':'')+
+   (l.telefono?'<p><b>Teléfono:</b> <a href="tel:+34'+l.telefono.replace(/ /g,'')+'" style="color:#4da3ff;font-weight:400;text-decoration:none">'+l.telefono+'</a></p>':'')+
    '<p><b>Distancia desde Camarles:</b> '+l.distancia+'</p>'+
    '<p><b>Servicios:</b> '+l.servicios+'</p>'+
    '<p><b>Notas:</b> '+l.notas+'</p>'+
