@@ -1,4 +1,4 @@
-var CACHE = "rutas-ac-v1";
+var CACHE = "rutas-ac-v2";
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return c.addAll(["./", "index.html", "manifest.webmanifest", "icon.svg"]);
