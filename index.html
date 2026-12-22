@@ -34,14 +34,14 @@
 <h1>🚐 RUTAS AC</h1>
 <p class="sub">Una salida por semana desde Camarles · Marca con la tilde los lugares visitados</p>
 <main id="lista"></main>
-<footer>App creada por Yliant Boulanne Varassona · v6</footer>
+<footer>App creada por Yliant Boulanne Varassona · v7</footer>
 <script>
 var LUGARES=[
  {id:"miravet",nombre:"Miravet",distancia:"50 km",pernocta:"Área de autocaravanas de Miravet",direccion:"Camí de les Illetes 32",gps:"41.0397, 0.6028",precio:"Gratis",servicios:"Sin servicios, solo contenedores. 20 plazas, admite hasta 10 m.",notas:"Castillo templario a 10 min a pie. Ojo: hay carteles de zona inundable, míralo al llegar."},
- {id:"cornudella",nombre:"Cornudella de Montsant (Siurana)",distancia:"85 km",pernocta:"Área Montsant",direccion:"Carrer del Comte de Rius 51",gps:"41.2613, 0.9059",precio:"11 € / 24 h",servicios:"Agua potable, vaciado de grises y WC químico. 50 plazas amplias.",notas:"Para llegar, rodea por el pantano de Siurana, no por dentro del pueblo."},
- {id:"montblanc",nombre:"Montblanc y Poblet",distancia:"95 km",pernocta:"Autocaravanas Montblanc",direccion:"Carrer de Nàpols 1",gps:"41.36736, 1.16546",precio:"10 € / día",servicios:"Pernocta, cambio de aguas y electricidad incluidos. 15 plazas, junto al casco antiguo.",notas:"Casco medieval amurallado y monasterio de Poblet a 10 km."},
- {id:"arnes",nombre:"Arnes (Els Ports)",distancia:"55 km",pernocta:"Camping Els Ports",direccion:"Arnes",gps:"40.91873, 0.26749",precio:"Unos 22 € / noche",servicios:"Camping de acceso fácil, apto para 8 m.",notas:"Sustituye a Horta de Sant Joan, cuya área tiene la entrada muy empinada."},
-, {id:"altafulla",nombre:"Altafulla y Tarragona",distancia:"85 km",pernocta:"Área de pernocta de Altafulla",direccion:"Altafulla",gps:"41.1428, 1.3655",precio:"Por confirmar",servicios:"Agua potable, vaciado de grises y negras, electricidad. Acceso directo a la playa.",notas:"Tarragona no tiene área propia; desde Altafulla se llega en 10 min."},
+ {id:"cornudella",nombre:"Cornudella de Montsant (Siurana)",distancia:"85 km",pernocta:"Área Montsant",direccion:"Carrer del Comte de Rius 51",gps:"41.2613, 0.9059",precio:"11 € / 24 h",servicios:"Agua potable, vaciado de grises y WC químico. 50 plazas amplias.",notas:"Para llegar, rodea por el pantano de Siurana, no por dentro del pueblo.",telefono:"621 49 20 06"},
+ {id:"montblanc",nombre:"Montblanc y Poblet",distancia:"95 km",pernocta:"Autocaravanas Montblanc",direccion:"Carrer de Nàpols 1",gps:"41.36736, 1.16546",precio:"10 € / día",servicios:"Pernocta, cambio de aguas y electricidad incluidos. 15 plazas, junto al casco antiguo.",notas:"Casco medieval amurallado y monasterio de Poblet a 10 km.",telefono:"641 13 35 58"},
+ {id:"arnes",nombre:"Arnes (Els Ports)",distancia:"55 km",pernocta:"Camping Els Ports",direccion:"Arnes",gps:"40.91873, 0.26749",precio:"Unos 22 € / noche",servicios:"Camping de acceso fácil, apto para 8 m.",notas:"Sustituye a Horta de Sant Joan, cuya área tiene la entrada muy empinada.",telefono:"977 435 560"},
+, {id:"altafulla",nombre:"Altafulla y Tarragona",distancia:"85 km",pernocta:"Camping Don Quijote",direccion:"Carrer Via Herculea 30, Altafulla",gps:"41.1379, 1.3838",precio:"Desde 19 € / noche",telefono:"977 65 02 05",servicios:"Camping familiar a 200 m de la playa, con agua y vaciado.",notas:"Tarragona no tiene área propia; desde Altafulla se llega en 10 min."},
  {id:"monistrol",nombre:"Montserrat (Monistrol)",distancia:"150 km",pernocta:"Área de autocaravanas de Monistrol de Montserrat",direccion:"Carrer de Manresa 69",gps:"41.6125, 1.8436",precio:"Gratis",servicios:"Agua potable y vaciado. 8-10 plazas, estancia máxima 48 h.",notas:"La estación del cremallera a Montserrat está a 1 km."}
 ];
 function borrados(){try{return JSON.parse(localStorage.getItem("rutas-ac-borrados")||"[]")}catch(e){return[]}}
@@ -57,6 +57,7 @@ function pintar(){
    '<p><b>Dirección:</b> '+l.direccion+'</p>'+
    '<p><b>Punto GPS:</b> '+l.gps+'</p>'+
    '<p><b>Precio:</b> '+l.precio+'</p>'+
+   (l.telefono?'<p><b>Teléfono:</b> <a href="tel:+34'+l.telefono.replace(/ /g,'')+'" style="color:var(--acc);font-weight:800">'+l.telefono+'</a></p>':'')+
    '<p><b>Distancia desde Camarles:</b> '+l.distancia+'</p>'+
    '<p><b>Servicios:</b> '+l.servicios+'</p>'+
    '<p><b>Notas:</b> '+l.notas+'</p>'+
