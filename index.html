@@ -27,6 +27,7 @@
   .body b{color:var(--acc)}
   .done .name{color:var(--ok);text-decoration:line-through}
   .gps{display:inline-block;margin:6px 8px 0 0;background:var(--acc);color:#231600;border:0;border-radius:10px;padding:12px 18px;font-size:17px;font-weight:800;text-decoration:none}
+  .region{width:100%;background:var(--acc);color:#231600;border:0;border-radius:14px;padding:18px;font-size:26px;font-weight:900;letter-spacing:3px;cursor:pointer;margin:6px 0 4px}
   footer{color:var(--dim);margin-top:26px;font-size:14px}
 </style>
 </head>
@@ -34,7 +35,7 @@
 <h1>🚐 RUTAS AC</h1>
 <p class="sub">Una salida por semana desde Camarles · Marca con la tilde los lugares visitados</p>
 <main id="lista"></main>
-<footer>App creada por Yliant Boulanne Varassona · v9</footer>
+<footer>App creada por Yliant Boulanne Varassona · v10</footer>
 <script>
 var LUGARES=[
  {id:"miravet",nombre:"Miravet",distancia:"50 km",pernocta:"Área de autocaravanas de Miravet",direccion:"Camí de les Illetes 32",gps:"41.0397, 0.6028",precio:"Gratis",servicios:"Sin servicios, solo contenedores. 20 plazas, admite hasta 10 m.",notas:"Castillo templario a 10 min a pie. Ojo: hay carteles de zona inundable, míralo al llegar."},
@@ -48,7 +49,8 @@ function borrados(){try{return JSON.parse(localStorage.getItem("rutas-ac-borrado
 function marcados(){try{return JSON.parse(localStorage.getItem("rutas-ac-visitados")||"null")||{}}catch(e){return{}}}
 function pintar(){
  var m=marcados();
- document.getElementById("lista").innerHTML=LUGARES.filter(function(l){return borrados().indexOf(l.id)<0}).map(function(l){
+ var abierta=localStorage.getItem("rutas-ac-catalunya")!=="0";
+ document.getElementById("lista").innerHTML='<button type="button" class="region" id="regionBtn">CATALUNYA '+(abierta?"▾":"▸")+'</button><div id="regionBody" style="display:'+(abierta?"block":"none")+'">'+LUGARES.filter(function(l){return borrados().indexOf(l.id)<0}).map(function(l){
   var on=m[l.id]?" checked":"";
   return '<div class="place'+(m[l.id]?" done":"")+'" data-id="'+l.id+'">'+
    '<button type="button" class="head"><input type="checkbox" data-id="'+l.id+'"'+on+' /><span class="name">'+l.nombre+'</span><span class="dist">'+l.distancia+'</span><span class="chev">▾</span></button>'+
@@ -64,7 +66,14 @@ function pintar(){
    '<a class="gps" href="magicearth://?show_on_map&lat='+l.gps.split(",")[0].trim()+'&lon='+l.gps.split(",")[1].trim()+'&name='+encodeURIComponent(l.pernocta)+'">Abrir en Magic Earth</a>'+
    '<button type="button" class="gps" data-gps="'+l.gps+'">Copiar GPS</button>'+
    (m[l.id]?'<p><button type="button" class="del" data-id="'+l.id+'" style="background:none;border:1px solid #ff6b6b;color:#ff6b6b;border-radius:10px;padding:12px 18px;font-size:17px;font-weight:800">Borrar</button></p>':'')+'</div></div>';
- }).join("");
+ }).join("")+"</div>";
+ var rb=document.getElementById("regionBtn");
+ if(rb){rb.addEventListener("click",function(){
+  var b=document.getElementById("regionBody"); var open=b.style.display!=="none";
+  b.style.display=open?"none":"block";
+  localStorage.setItem("rutas-ac-catalunya",open?"0":"1");
+  rb.textContent="CATALUNYA "+(open?"▸":"▾");
+ });}
  document.querySelectorAll(".place .head").forEach(function(h){
   h.addEventListener("click",function(ev){
    if(ev.target.tagName==="INPUT")return;
