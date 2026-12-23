@@ -35,7 +35,7 @@
 <h1>🚐 RUTAS AC</h1>
 <p class="sub">Una salida por semana desde Camarles · Marca con la tilde los lugares visitados</p>
 <main id="lista"></main>
-<footer>App creada por Yliant Boulanne Varassona · v11</footer>
+<footer>App creada por Yliant Boulanne Varassona · v12</footer>
 <script>
 var LUGARES=[
  {id:"miravet",nombre:"Miravet",distancia:"50 km",pernocta:"Área de autocaravanas de Miravet",direccion:"Camí de les Illetes 32",gps:"41.0397, 0.6028",precio:"Gratis",servicios:"Sin servicios, solo contenedores. 20 plazas, admite hasta 10 m.",notas:"Castillo templario a 10 min a pie. Ojo: hay carteles de zona inundable, míralo al llegar."},
@@ -49,7 +49,7 @@ function borrados(){try{return JSON.parse(localStorage.getItem("rutas-ac-borrado
 function marcados(){try{return JSON.parse(localStorage.getItem("rutas-ac-visitados")||"null")||{}}catch(e){return{}}}
 function pintar(){
  var m=marcados();
- var abierta=localStorage.getItem("rutas-ac-catalunya")!=="0";
+ var abierta=false;
  document.getElementById("lista").innerHTML='<button type="button" class="region" id="regionBtn">CATALUNYA '+(abierta?"▾":"▸")+'</button><div id="regionBody" style="display:'+(abierta?"block":"none")+'">'+LUGARES.filter(function(l){return borrados().indexOf(l.id)<0}).map(function(l){
   var on=m[l.id]?" checked":"";
   return '<div class="place'+(m[l.id]?" done":"")+'" data-id="'+l.id+'">'+
@@ -71,7 +71,6 @@ function pintar(){
  if(rb){rb.addEventListener("click",function(){
   var b=document.getElementById("regionBody"); var open=b.style.display!=="none";
   b.style.display=open?"none":"block";
-  localStorage.setItem("rutas-ac-catalunya",open?"0":"1");
   rb.textContent="CATALUNYA "+(open?"▸":"▾");
  });}
  document.querySelectorAll(".place .head").forEach(function(h){
